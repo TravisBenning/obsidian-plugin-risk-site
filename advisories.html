@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Known advisories · Obsidian Plugin Risk Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Known advisories</h1><p>CVEs published in the National Vulnerability Database that mention Obsidian plugins.</p>
+<nav><a href="index.html">Dashboard</a><a href="about.html">How it works</a><a href="advisories.html">Known advisories</a></nav></header>
+<main><div id="list"></div></main>
+<footer>Formal advisories are rare for Obsidian plugins, so most of the risk on this site comes from code signals, not CVEs.</footer>
+<script>
+fetch("advisories.json").then(r=>r.json()).then(a=>{const box=document.getElementById("list");
+a.forEach(x=>{const d=document.createElement("div");d.className="row";
+const h=document.createElement("div");h.className="top";const l=document.createElement("a");l.href=x.url;l.textContent=x.cve;l.rel="noopener";
+const m=document.createElement("span");m.className="meta";m.textContent="published "+x.published+" · fixed in "+x.fixed;h.append(l,m);
+const s=document.createElement("div");s.className="desc";s.textContent=x.summary;
+const t=document.createElement("div");t.className="meta";t.textContent=(x.plugin_id?"Plugin id: "+x.plugin_id+" · ":"")+x.match;
+d.append(h,s,t);box.append(d);});});
+</script><script data-goatcounter="https://obsidianrisk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

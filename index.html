@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsidian Plugin Risk Dashboard</title>
+<meta name="description" content="Daily automated risk signals for every Obsidian community plugin: shell access, eval, telemetry, remote code and known advisories.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Obsidian Plugin Risk Dashboard</h1>
+<p>Daily automated risk signals for community plugins. Free and independent.</p>
+<nav><a href="index.html">Dashboard</a><a href="about.html">How it works</a><a href="advisories.html">Known advisories</a></nav></header>
+<main>
+<div class="notice">Obsidian plugins run with full access to your computer, and Obsidian's review is not a security audit. This site flags things worth a look. A flag is not proof of harm, and a clean result is not proof of safety. Not affiliated with Obsidian. Data updated <span id="gen">…</span>.</div>
+<div class="stats" id="stats"></div>
+<div class="controls">
+<input type="search" id="q" placeholder="Search plugin, author or description" aria-label="Search">
+<select id="level" aria-label="Risk level"><option value="all">Any risk level</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="none">No signals</option><option value="unknown">Not scanned</option></select>
+<select id="sig" aria-label="Signal"><option value="">Any signal</option></select>
+<select id="sort" aria-label="Sort"><option value="dl">Most downloaded</option><option value="risk">Highest risk</option><option value="upd">Recently updated</option><option value="stale">Longest since update</option><option value="name">Name</option></select>
+<label class="chk"><input type="checkbox" id="desk"> Desktop only</label>
+<label class="chk"><input type="checkbox" id="advOnly"> Has advisory</label>
+</div>
+<div class="meta" id="count"></div>
+<div id="list"></div>
+<div class="pager"><button id="prev">Previous</button><span id="pageinfo"></span><button id="next">Next</button></div>
+</main>
+<footer>Scans the public release files of plugins in the official community list. Source of every flag is the plugin's own code. Authors who think a flag is wrong can open an issue on the project repository.</footer>
+<script src="app.js"></script><script data-goatcounter="https://obsidianrisk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
